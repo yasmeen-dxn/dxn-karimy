@@ -1,0 +1,18 @@
+name: Verify OG image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print og:image meta
+        run: |
+          unzip -l dxn-karimy.zip
+          unzip -Z1 dxn-karimy.zip | grep -E 'index\.html$' | while read f; do echo "FILE: $f"; unzip -p dxn-karimy.zip "$f" | grep -i -o '<meta[^>]*og:image[^>]*>' || true; done
+          curl -s https://yasmeen-dxn.github.io/dxn-karimy/ | grep -i -o '<meta[^>]*og:image[^>]*>' || true
